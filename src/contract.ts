@@ -42,7 +42,7 @@ export function checkRequest(req: ContractRequest): ContractResult {
     return {
       available: false,
       reasonCode: 'DURATION_TOO_LONG',
-      message: `Duration cannot exceed ${MAX_DURATION} minutes.`,
+      message: `Duration of ${duration} minutes is too long. The maximum is ${MAX_DURATION} minutes — choose ${MAX_DURATION} or less.`,
     };
   }
 
