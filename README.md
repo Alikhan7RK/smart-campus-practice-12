@@ -74,3 +74,15 @@ A real LLM-backed adapter would need a server-side implementation; **API keys mu
 - No CI pipeline configured.
 - No UI component tests (logic is covered by unit tests only).
 - Only three rooms are kept deliberately, as noted in `AGENTS.md`, so blocked and empty rooms can be tested.
+
+
+## Team workflow (Practice 13)
+
+1. Every change starts with an issue (problem, expected behavior, acceptance criteria, owner, label).
+2. Work on a feature branch (e.g. `fix/duration-feedback`), never directly on `main`.
+3. Commit messages reference the issue (`Fixes #1`).
+4. Open a pull request, run `npm test`, attach evidence.
+5. A teammate reviews; at least 1 human approval is required before merge (branch protection on `main`).
+6. AI reviews are advisory only and must be verified.
+
+`.gitignore` excludes `node_modules`, `dist`, `.env` and `*.local`, so secrets and generated files are never committed.
